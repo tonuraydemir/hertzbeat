@@ -1,0 +1,33 @@
+# NOC Internal Portal Custom Monitor
+category: custom
+app: noc_portal
+name:
+  en-US: NOC Internal Portal
+  zh-CN: NOC Internal Portal
+params:
+  - field: host
+    name:
+      en-US: Target Host
+    type: host
+    required: true
+  - field: port
+    name:
+      en-US: Target Port
+    type: number
+    required: true
+    defaultValue: 80
+metrics:
+  - name: summary
+    priority: 0
+    fields:
+      - field: responseTime
+        type: number
+        unit: ms
+    protocol: http
+    http:
+      host: ^_^host^_^
+      port: ^_^port^_^
+      url: /
+      method: GET
+      responses:
+        - keyword: "200"
